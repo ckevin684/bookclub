@@ -152,6 +152,7 @@ footer button{min-height:36px;margin-left:8px}
 .ghost{background:transparent;color:var(--iv);border:1px solid rgba(201,165,74,.6);border-radius:2px;font-family:inherit}
 .pn p{margin:0;max-width:30em;line-height:1.7}
 .pn .warn{color:#ffd9a0}
+#lnote.err{color:#ffd9a0;font-size:15px;font-weight:700;max-width:30em}
 .sig{display:grid;gap:4px;width:min(340px,100%);text-align:left;color:#d9c7a3;font-size:13px}
 #setname{font:400 38px/1.1 "Nanum Pen Script",cursive;background:transparent;border:0;border-bottom:1px solid var(--gold);border-radius:0;color:var(--iv);padding:4px 2px;text-align:center;min-height:56px}
 #setcol{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px}
@@ -439,13 +440,30 @@ function gate(panel){
 }
 const GB=[['Don Quijote','#5a1a1a'],['La sombra del viento','#1f2c4a'],['Homage to Catalonia','#6b4a1e'],['Ficciones','#2a1a12'],['Confessiones','#4a1019'],['Cien años de soledad','#2e3a24'],['토지','#3b2a14'],['Rayuela','#1a2a3a'],['Il nome della rosa','#5a1a1a'],['채식주의자','#2a2030'],['Moby-Dick','#1f2c4a'],['Middlemarch','#4a3018'],['La plaça del Diamant','#3a1424'],['Ulysses','#1a1a1a'],['Anna Karenina','#4a1019'],['Le Rouge et le Noir','#2a0f0f']];
 $('#gspines').innerHTML=GB.map(([t,c],i)=>`<div class="bk2" style="background:${c};height:${150+((i*37)%5)*10}px;width:${38+((i*13)%3)*8}px">${esc(t)}</div>`).join('');
-if(inKakao)$('#lnote').textContent='카카오톡 안에서는 입장하실 수 없습니다. 버튼을 누르시면 바깥 브라우저로 모시겠습니다.';
+const inApp=/NAVER|Instagram|FBAN|FBAV|Line\/|everytimeApp|DaumApps|; wv\)/i.test(navigator.userAgent);
+const note=(t,err)=>{$('#lnote').textContent=t;$('#lnote').classList.toggle('err',!!err)};
+if(inKakao)note('카카오톡 안에서는 입장하실 수 없습니다. 버튼을 누르시면 바깥 브라우저로 모시겠습니다.',false);
+if(inApp&&!inKakao)note('앱 안의 브라우저에서는 구글 로그인이 막혀 있습니다. 오른쪽 위 메뉴에서 “다른 브라우저로 열기”를 눌러 크롬이나 사파리로 열어 주십시오.',true);
+const AUTHMSG={
+ 'auth/unauthorized-domain':'이 주소가 Firebase의 승인된 도메인에 없습니다. Authentication, 설정, 승인된 도메인에 ckevin684.github.io를 추가해 주십시오.',
+ 'auth/operation-not-allowed':'Firebase에서 Google 로그인이 꺼져 있습니다. Authentication, 로그인 방법에서 Google을 켜 주십시오.',
+ 'auth/configuration-not-found':'Firebase Authentication이 아직 시작되지 않았거나 Google 로그인이 꺼져 있습니다.',
+ 'auth/network-request-failed':'네트워크 문제로 구글에 닿지 못했습니다. 잠시 후 다시 시도해 주십시오.',
+ 'auth/internal-error':'구글 로그인 창을 열지 못했습니다. 크롬이나 사파리에서 다시 열어 주십시오.'
+};
 async function login(){
- if(!auth){$('#lnote').textContent='열람실 설정이 아직 끝나지 않았습니다.';return}
+ if(!window.firebase){note('로그인 도구(Firebase)를 불러오지 못했습니다. 광고 차단 기능을 끄거나 다른 브라우저로 열어 주십시오.',true);return}
+ if(!auth){note('열람실 설정이 아직 끝나지 않았습니다.',true);return}
  if(inKakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
  const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
- try{await auth.signInWithPopup(p)}
- catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(p);else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')$('#lnote').textContent='입장하지 못했습니다. 다른 브라우저로 열어 주십시오.'}
+ note('구글 로그인 창을 여는 중입니다… 새 창이 보이지 않으면 팝업 차단을 꺼 주십시오.',false);
+ $('#glogin').disabled=true;
+ try{await auth.signInWithPopup(p);note('입장 확인 중입니다…',false)}
+ catch(e){
+  if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){note('팝업이 막혀 다른 방식으로 이동합니다…',false);auth.signInWithRedirect(p).catch(x=>note((AUTHMSG[x.code]||'입장하지 못했습니다.')+' ('+(x.code||x.message)+')',true))}
+  else if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')note('로그인 창이 닫혔습니다. 다시 눌러 주십시오.',false);
+  else note((AUTHMSG[e.code]||'입장하지 못했습니다.')+' ('+(e.code||e.message)+')',true);
+ }finally{$('#glogin').disabled=false}
 }
 $('#glogin').onclick=login;
 $('#gother').onclick=async()=>{await auth?.signOut();login()};
@@ -469,9 +487,10 @@ $('#setgo').onclick=async()=>{
 
 {
  const cfg=window.BOOKCLUB_FIREBASE;
- if(!window.firebase||!cfg||!cfg.apiKey||/여기에/.test(cfg.apiKey)){gate('login');$('#lnote').textContent='열람실 설정이 아직 끝나지 않았습니다.'}
+ if(!window.firebase||!cfg||!cfg.apiKey||/여기에/.test(cfg.apiKey)){gate('login');note(window.firebase?'열람실 설정이 아직 끝나지 않았습니다.':'로그인 도구(Firebase)를 불러오지 못했습니다. 광고 차단 기능을 끄거나 다른 브라우저로 열어 주십시오.',true)}
  else{
   firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
+  auth.getRedirectResult?.()?.catch?.(e=>{gate('login');note((AUTHMSG[e.code]||'입장하지 못했습니다.')+' ('+(e.code||e.message)+')',true)});
   let unsub=null;
   auth.onAuthStateChanged(u=>{
    unsub?.();unsub=null;

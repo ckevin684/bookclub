@@ -380,13 +380,13 @@ const jump=e=>{const s=e.target.closest('.sp');if(!s)return;if(e.type==='keydown
 $('#case').addEventListener('click',jump);$('#case').addEventListener('keydown',jump);
 $('#mem').addEventListener('change',e=>{if(e.target.id!=='myname'||!me)return;const v=e.target.value.trim().slice(0,20);if(!v)return;shelves[me]={...shelves[me],books:shelves[me]?.books||[],name:v};saveShelf(me,shelves[me].books).then(render).catch(()=>toast('이름을 저장하지 못했어요.',false))});
 $('#mem').onclick=e=>{const k=e.target.closest('[data-c]');if(k&&me){const c=k.dataset.c;if(!COL.includes(c))return;const prev=shelves[me]?.color;shelves[me]={...shelves[me],books:shelves[me]?.books||[],color:c};render();saveShelf(me,shelves[me].books,c).catch(()=>{shelves[me]={...shelves[me],color:prev};render();toast('색을 저장하지 못했어요.',false)});return}
- const b=e.target.closest('[data-e]');if(!b)return;const [u,id]=b.dataset.e.split('|');const bk=(shelves[u]?.books||[]).find(x=>x.id===id);if(bk)open({...bk,uid:u})};
+ const b=e.target.closest('[data-e]');if(!b)return;const [u,id]=b.dataset.e.split('|');const bk=(shelves[u]?.books||[]).find(x=>x.id===id);if(bk)openForm({...bk,uid:u})};
 
 const dlg=$('#dlg');
 const syncPct=()=>{const st=document.querySelector('[name=st]:checked').value;$('#pctw').style.display=st==='done'?'none':'grid';$('#pctv').textContent=$('#f-pct').value+'%'};
 document.querySelectorAll('[name=st]').forEach(r=>r.onchange=syncPct);
 $('#f-pct').oninput=syncPct;
-function open(b){
+function openForm(b){
  if(!db||!me){login();return}
  editing=b||null;
  $('#ftitle').textContent=b?'기록 고치기':'내 책 올리기';
@@ -396,7 +396,7 @@ function open(b){
  $('#fdel').style.display=b?'':'none';
  syncPct();dlg.showModal();$('#f-title').focus();
 }
-$('#add').onclick=()=>open();
+$('#add').onclick=()=>openForm();
 $('#fcancel').onclick=()=>dlg.close();
 
 async function saveShelf(uid,books,color){
@@ -460,7 +460,8 @@ async function login(){
  $('#glogin').disabled=true;
  try{await auth.signInWithPopup(p);note('입장 확인 중입니다…',false)}
  catch(e){
-  if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){note('팝업이 막혀 다른 방식으로 이동합니다…',false);auth.signInWithRedirect(p).catch(x=>note((AUTHMSG[x.code]||'입장하지 못했습니다.')+' ('+(x.code||x.message)+')',true))}
+  if(e.code==='auth/popup-blocked'){const m='팝업이 차단되어 구글 로그인 창을 열 수 없습니다. 주소창 오른쪽의 팝업 차단 표시를 눌러 이 사이트의 팝업을 허용한 뒤, 입장 버튼을 다시 눌러 주십시오.';note(m,true);try{alert(m)}catch(x){}}
+  else if(e.code==='auth/operation-not-supported-in-this-environment'){note('팝업이 막혀 다른 방식으로 이동합니다…',false);auth.signInWithRedirect(p).catch(x=>note((AUTHMSG[x.code]||'입장하지 못했습니다.')+' ('+(x.code||x.message)+')',true))}
   else if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')note('로그인 창이 닫혔습니다. 다시 눌러 주십시오.',false);
   else note((AUTHMSG[e.code]||'입장하지 못했습니다.')+' ('+(e.code||e.message)+')',true);
  }finally{$('#glogin').disabled=false}

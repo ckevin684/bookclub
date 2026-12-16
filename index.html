@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>독서 모임 책장</title>
+<title>Barcelona Book Club</title>
 <meta name="description" content="우리 독서 모임의 이달의 책장: 다 읽은 책, 읽고 있는 책, 읽다 만 책과 한 달 한 권 목표.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#141a3a,#eef0fb);--sub:light-dark(#505a80,#aab2d8);
@@ -123,20 +123,103 @@ footer button{min-height:36px;margin-left:8px}
 .mc.warn{box-shadow:0 0 0 2px var(--acc) inset}
 @media(max-width:600px){.goal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:start}}
+
+#gate[hidden]{display:none!important}
+#gate{--ox:#3b0d14;--gold:#c9a54a;--iv:#f3e9d2;position:fixed;inset:0;z-index:20;overflow:auto;color:var(--iv);color-scheme:dark;
+ background:radial-gradient(ellipse at 50% 30%,#5a1520 0%,#3b0d14 45%,#1f0509 100%);
+ font-family:"Nanum Myeongjo","Cormorant Garamond",serif;display:flex;flex-direction:column;align-items:center}
+#gate::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+ background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 7px)}
+.frame{position:relative;width:min(640px,calc(100% - 32px));margin:clamp(20px,6vh,56px) auto 0;padding:clamp(28px,5vw,48px) clamp(20px,5vw,52px) 32px;text-align:center;
+ border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;background:rgba(20,3,6,.35)}
+.frame>i{position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
+.frame>i:nth-of-type(1){top:-6px;left:-6px;border-right:0;border-bottom:0}.frame>i:nth-of-type(2){top:-6px;right:-6px;border-left:0;border-bottom:0}
+.frame>i:nth-of-type(3){bottom:-6px;left:-6px;border-right:0;border-top:0}.frame>i:nth-of-type(4){bottom:-6px;right:-6px;border-left:0;border-top:0}
+.crest{width:clamp(96px,18vw,128px);height:auto;display:block;margin:0 auto 10px}
+.est{font:italic 500 18px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin:0}
+#gate h1{font:600 clamp(44px,9vw,76px)/.95 "Cormorant Garamond",serif;margin:12px 0 6px;color:var(--iv);letter-spacing:-.01em}
+#gate h1 em{display:block;font-weight:500;color:var(--gold)}
+.motto{font:italic 500 26px/1.2 "Cormorant Garamond",serif;margin:14px 0 2px}
+.small{font-size:13px;color:#d9c7a3;margin:0}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);margin:22px auto;max-width:360px;font-size:20px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.pn{display:grid;gap:12px;justify-items:center}
+.pn[hidden]{display:none}
+.gbtn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;border-radius:2px;background:var(--iv);color:#2a0a0f;
+ font:700 17px "Nanum Myeongjo",serif;border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(201,165,74,.25),0 10px 24px rgba(0,0,0,.4)}
+.gbtn:hover{background:#fff8e8}.gbtn svg{width:20px;height:20px;flex:none}
+.gbtn:focus-visible,.ghost:focus-visible,#setname:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{background:transparent;color:var(--iv);border:1px solid rgba(201,165,74,.6);border-radius:2px;font-family:inherit}
+.pn p{margin:0;max-width:30em;line-height:1.7}
+.pn .warn{color:#ffd9a0}
+.sig{display:grid;gap:4px;width:min(340px,100%);text-align:left;color:#d9c7a3;font-size:13px}
+#setname{font:400 38px/1.1 "Nanum Pen Script",cursive;background:transparent;border:0;border-bottom:1px solid var(--gold);border-radius:0;color:var(--iv);padding:4px 2px;text-align:center;min-height:56px}
+#setcol{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px}
+#setcol button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid rgba(243,233,210,.3)}
+#setcol button[aria-pressed=true]{border:3px solid var(--iv);box-shadow:0 0 0 3px var(--gold)}
+#setcol button:disabled{opacity:.2;cursor:not-allowed}
+blockquote{margin:26px auto 0;max-width:30em;font:italic 500 19px/1.5 "Cormorant Garamond",serif;color:#e8d9b8}
+blockquote small{display:block;font:13px/1.6 "Nanum Myeongjo",serif;color:#c4ad86;margin-top:6px;font-style:normal}
+.lib{width:100%;margin-top:auto;padding-top:36px}
+.lib .rowg{display:flex;align-items:flex-end;justify-content:center;gap:3px;overflow:hidden;padding:0 12px;height:200px}
+.lib .bk2{flex:none;writing-mode:vertical-rl;color:var(--gold);font:600 15px "Cormorant Garamond","Nanum Myeongjo",serif;display:flex;align-items:center;justify-content:center;
+ border-radius:3px 3px 0 0;position:relative;box-shadow:inset -6px 0 0 rgba(0,0,0,.25),inset 3px 0 0 rgba(255,255,255,.08);white-space:nowrap;overflow:hidden}
+.lib .bk2::before,.lib .bk2::after{content:"";position:absolute;left:4px;right:4px;height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.lib .bk2::before{top:12px}.lib .bk2::after{bottom:12px}
+.lib .plank{height:18px;background:linear-gradient(180deg,#8a5a2f,#5e3a1a);box-shadow:0 -1px 0 #b07a45 inset}
+.gfoot{font-size:13px;color:#a8916d;text-align:center;padding:10px 16px 16px;background:#2a1709;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<section id="gate" aria-label="입장">
+ <div class="frame"><i></i><i></i><i></i><i></i>
+  <svg class="crest" viewBox="0 0 120 140" aria-hidden="true">
+ <path d="M60 4 L112 18 V64 C112 98 90 122 60 136 C30 122 8 98 8 64 V18 Z" fill="#4a1019" stroke="#c9a54a" stroke-width="3"/>
+ <path d="M60 14 L102 25 V64 C102 92 84 112 60 124 C36 112 18 92 18 64 V25 Z" fill="none" stroke="#c9a54a" stroke-width="1"/>
+ <path d="M24 74 C40 66 52 68 60 76 C68 68 80 66 96 74 V102 C80 94 68 96 60 104 C52 96 40 94 24 102 Z" fill="#f3e9d2" stroke="#c9a54a" stroke-width="2"/>
+ <path d="M60 76 V104" stroke="#c9a54a" stroke-width="2"/>
+ <path d="M32 80 C42 76 50 77 55 81 M32 87 C42 83 50 84 55 88 M65 81 C70 77 78 76 88 80 M65 88 C70 84 78 83 88 87" stroke="#b8a27a" stroke-width="1.2" fill="none"/>
+ <path d="M42 56 L60 30 L78 56 Z" fill="none" stroke="#c9a54a" stroke-width="2"/>
+ <circle cx="60" cy="48" r="5" fill="#c9a54a"/>
+ <path d="M52 30 L60 18 L68 30" fill="none" stroke="#c9a54a" stroke-width="2"/>
+</svg>
+  <p class="est">Fundat l'any MMXXVI · Barcelona</p>
+  <h1>Barcelona<em>Book Club</em></h1>
+  <p class="motto">Tolle, lege.</p>
+  <p class="small">집어 들고, 읽어라. 아우구스티누스, 『고백록』 제8권</p>
+  <div class="orn">❦</div>
+  <div class="pn" id="p-wait"><p>회원 명부를 확인하고 있습니다…</p></div>
+  <div class="pn" id="p-login" hidden>
+   <button class="gbtn" id="glogin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google 계정으로 열람실 입장</button>
+   <p class="small" id="lnote">본 열람실은 회원 명부에 등재된 분께만 문을 엽니다.</p>
+  </div>
+  <div class="pn" id="p-denied" hidden>
+   <p class="warn" id="dmsg"></p>
+   <button class="ghost" id="gother">다른 계정으로 입장</button>
+  </div>
+  <div class="pn" id="p-setup" hidden>
+   <p>처음 오셨군요. 입장에 앞서 회원 명부에 서명해 주십시오.</p>
+   <label class="sig">모임에서 불릴 이름<input id="setname" maxlength="20" autocomplete="nickname"></label>
+   <p class="small">당신의 장서에 입힐 색을 고르십시오</p>
+   <div id="setcol" role="group" aria-label="책 색"></div>
+   <button class="gbtn" id="setgo">서명하고 입장하기</button>
+  </div>
+  <blockquote>“Yo, que me figuraba el Paraíso<br>bajo la especie de una biblioteca.”<small>낙원을 일종의 도서관으로 그려 왔던 나. 호르헤 루이스 보르헤스, 「선물의 시」</small></blockquote>
+ </div>
+ <div class="lib" aria-hidden="true"><div class="rowg" id="gspines"></div><div class="plank"></div></div>
+ <p class="gfoot">한 달에 한 권. 다 읽은 책도, 읽다 만 책도 모두 우리의 서가에 꽂힙니다.</p>
+</section>
+<div id="app" hidden>
 <header class="band">
  <div class="in">
   <div class="top">
    <div>
-    <h1>독서 모임 책장</h1>
-    <p>이번 달 다 읽은 책, 읽고 있는 책, 읽다 만 책을 한 책장에.</p>
+    <h1>Barcelona Book Club</h1>
+    <p>이달의 책장 · 다 읽은 책, 읽고 있는 책, 읽다 만 책</p>
    </div>
    <div class="acts">
     <div class="mon"><button id="prev" aria-label="이전 달">‹</button><b id="mlabel"></b><button id="next" aria-label="다음 달">›</button></div>
-    <button class="pri" id="login" hidden>구글로 로그인</button>
     <button class="pri" id="add">+ 내 책 올리기</button>
    </div>
   </div>
@@ -155,6 +238,7 @@ footer button{min-height:36px;margin-left:8px}
 </main>
 
 <footer class="band"><div class="in">모임 명단에 있는 구글 계정만 책장을 보고 쓸 수 있고, 각자 자기 책만 고칠 수 있습니다. 책등을 누르면 그 책이 있는 회원 카드로 이동합니다. <span id="who"></span> <button id="logout" hidden>로그아웃</button></div></footer>
+</div>
 
 <dialog id="dlg">
  <form id="frm" method="dialog">
@@ -232,13 +316,7 @@ let names={};         // uid -> name
 let me=null, db=null, auth=null, authName='', owner=false, sample=false, filter='all';
 let editing=null, lastDeleted=null;
 
-const SAMPLE={
- a:{books:[{id:'s1',title:'작별하지 않는다',author:'한강',status:'done',month:thisMonth,note:'눈 내리는 장면이 오래 남아요.'},{id:'s2',title:'사피엔스',author:'유발 하라리',status:'reading',pct:40,month:thisMonth,note:'농업혁명 장에서 멈춰 생각 중'}]},
- b:{books:[{id:'s3',title:'불편한 편의점',author:'김호연',status:'done',month:thisMonth,note:''},{id:'s4',title:'총, 균, 쇠',author:'재레드 다이아몬드',status:'dropped',pct:25,month:thisMonth,note:'다음에 다시 도전'}]},
- c:{books:[{id:'s5',title:'아몬드',author:'손원평',status:'reading',pct:70,month:thisMonth,note:'모임 전까지 끝낼게요'}]}
-};
-SAMPLE.a.color='#2f6fb3';SAMPLE.b.color='#c8452f';SAMPLE.c.color='#e0a42a';
-const SNAMES={a:'민지',b:'도윤',c:'서연'};
+
 
 const mlabel=m=>{const [y,mm]=m.split('-');return y+'년 '+(+mm)+'월'};
 const shift=d=>{let [y,m]=month.split('-').map(Number);m+=d;if(m<1){m=12;y--}if(m>12){m=1;y++}month=y+'-'+pad(m);render()};
@@ -351,39 +429,68 @@ let tt;
 function toast(msg,undo){$('#tmsg').textContent=msg;$('#tundo').style.display=undo?'':'none';$('#toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('#toast').style.display='none',6000)}
 $('#tundo').onclick=async()=>{if(!lastDeleted)return;const {uid,before}=lastDeleted;lastDeleted=null;try{await saveShelf(uid,before);shelves[uid]={...shelves[uid],books:before};render()}catch(e){}$('#toast').style.display='none'};
 
-function useSample(msg){sample=true;shelves=SAMPLE;names=SNAMES;me=null;$('#status').textContent=msg;render()}
 const inKakao=/KAKAOTALK/i.test(navigator.userAgent);
-async function login(){
- if(!auth){toast('사이트 설정이 아직 끝나지 않았어요.',false);return}
- if(inKakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
- const p=new firebase.auth.GoogleAuthProvider();
- try{await auth.signInWithPopup(p)}
- catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(p);else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast('로그인하지 못했어요. 다른 브라우저로 열어 보세요.',false)}
+let stage='wait';
+function gate(panel){
+ stage=panel;
+ $('#gate').hidden=panel==='app';$('#app').hidden=panel!=='app';
+ for(const k of ['wait','login','denied','setup'])$('#p-'+k).hidden=k!==panel;
+ if(panel==='app')render();
 }
-$('#login').onclick=login;
+const GB=[['Don Quijote','#5a1a1a'],['La sombra del viento','#1f2c4a'],['Homage to Catalonia','#6b4a1e'],['Ficciones','#2a1a12'],['Confessiones','#4a1019'],['Cien años de soledad','#2e3a24'],['토지','#3b2a14'],['Rayuela','#1a2a3a'],['Il nome della rosa','#5a1a1a'],['채식주의자','#2a2030'],['Moby-Dick','#1f2c4a'],['Middlemarch','#4a3018'],['La plaça del Diamant','#3a1424'],['Ulysses','#1a1a1a'],['Anna Karenina','#4a1019'],['Le Rouge et le Noir','#2a0f0f']];
+$('#gspines').innerHTML=GB.map(([t,c],i)=>`<div class="bk2" style="background:${c};height:${150+((i*37)%5)*10}px;width:${38+((i*13)%3)*8}px">${esc(t)}</div>`).join('');
+if(inKakao)$('#lnote').textContent='카카오톡 안에서는 입장하실 수 없습니다. 버튼을 누르시면 바깥 브라우저로 모시겠습니다.';
+async function login(){
+ if(!auth){$('#lnote').textContent='열람실 설정이 아직 끝나지 않았습니다.';return}
+ if(inKakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
+ const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+ try{await auth.signInWithPopup(p)}
+ catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(p);else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')$('#lnote').textContent='입장하지 못했습니다. 다른 브라우저로 열어 주십시오.'}
+}
+$('#glogin').onclick=login;
+$('#gother').onclick=async()=>{await auth?.signOut();login()};
 $('#logout').onclick=()=>auth?.signOut();
+let setColor=null;
+function drawSetup(){
+ const taken=Object.entries(shelves).filter(([u,sh])=>u!==me&&COL.includes(sh.color)).map(([,sh])=>sh.color);
+ if(!setColor||taken.includes(setColor))setColor=COL.find(c=>!taken.includes(c))||COL[0];
+ $('#setcol').innerHTML=COL.map(c=>`<button data-c="${c}" style="background:${c}" aria-pressed="${c===setColor}" aria-label="${taken.includes(c)?'다른 회원이 쓰는 색':'이 색으로'}"${taken.includes(c)?' disabled':''}></button>`).join('');
+}
+$('#setcol').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&!b.disabled){setColor=b.dataset.c;drawSetup()}};
+$('#setgo').onclick=async()=>{
+ const n=$('#setname').value.trim().slice(0,20);
+ if(!n){$('#setname').focus();$('#setname').placeholder='이름을 적어 주십시오';return}
+ const books=shelves[me]?.books||[];
+ shelves[me]={...shelves[me],books,name:n,color:setColor};
+ $('#setgo').disabled=true;
+ try{await saveShelf(me,books,setColor);gate('app');toast(n+'님, 열람실에 오신 것을 환영합니다.',false)}
+ catch(e){$('#setgo').disabled=false;toast('서명을 저장하지 못했습니다. 다시 시도해 주십시오.',false)}
+};
 
-render();
 {
  const cfg=window.BOOKCLUB_FIREBASE;
- if(!window.firebase||!cfg||!cfg.apiKey||/여기에/.test(cfg.apiKey)){useSample('예시 데이터입니다. 사이트의 Firebase 설정이 끝나면 모임 책장이 보입니다.')}
+ if(!window.firebase||!cfg||!cfg.apiKey||/여기에/.test(cfg.apiKey)){gate('login');$('#lnote').textContent='열람실 설정이 아직 끝나지 않았습니다.'}
  else{
   firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
   let unsub=null;
   auth.onAuthStateChanged(u=>{
    unsub?.();unsub=null;
-   $('#login').hidden=!!u;$('#logout').hidden=!u;$('#who').textContent=u?('로그인: '+(u.email||'')):'';
-   if(!u){useSample(inKakao?'카카오톡 안에서는 구글 로그인이 막혀 있어요. “구글로 로그인”을 누르면 다른 브라우저로 열립니다.':'예시 데이터입니다. 모임 회원은 구글로 로그인하면 우리 책장이 보여요.');return}
-   me=u.uid;authName=u.displayName||'';sample=false;names={};shelves={};filter='all';
-   $('#status').textContent='책장을 불러오는 중…';render();
+   $('#logout').hidden=!u;$('#who').textContent=u?('로그인: '+(u.email||'')):'';
+   if(!u){me=null;shelves={};gate('login');return}
+   me=u.uid;authName=u.displayName||'';names={};shelves={};filter='all';
+   gate('wait');
    unsub=db.collection('shelves').onSnapshot(snap=>{
     const next={};for(const d of snap.docs)next[d.id]=d.data();
     shelves=next;
     $('#status').textContent='내 기록은 “수정”으로 고치거나 지울 수 있어요.';
-    render();
+    if(stage==='wait'){
+     if(shelves[me]?.name)gate('app');
+     else{$('#setname').value=authName.slice(0,20);drawSetup();gate('setup');$('#setname').focus()}
+    }else if(stage==='setup')drawSetup();
+    else if(stage==='app')render();
    },err=>{
-    if(err.code==='permission-denied'){me=null;shelves={};render();$('#status').textContent='이 구글 계정('+(u.email||'')+')은 모임 명단에 없어요. 모임장에게 이 이메일을 알려 주세요.'}
-    else $('#status').textContent='책장을 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+    if(err.code==='permission-denied'){$('#dmsg').textContent='송구하오나, '+(u.email||'이 계정')+' 계정은 회원 명부에 없습니다. 모임장께 이 주소를 전해 주십시오.';gate('denied')}
+    else{gate('denied');$('#dmsg').textContent='서가를 불러오지 못했습니다. 잠시 후 다시 들러 주십시오.'}
    });
   });
  }

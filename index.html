@@ -42,8 +42,8 @@ header.band{background:linear-gradient(180deg,var(--wall2),var(--wall));color:#f
 .lab{position:absolute;top:8px;left:12px;color:#f6dcc0;font-weight:600;font-size:14px}
 .lab span{color:var(--acc);font-size:18px;margin-left:4px}
 .row{display:flex;align-items:flex-end;gap:3px;min-height:215px;overflow-x:auto;padding-top:6px;padding-left:4px;scrollbar-width:thin}
-.sp{flex:none;position:relative;border-radius:3px 3px 1px 1px;padding:24px 3px 26px;color:#fff;writing-mode:vertical-rl;font-size:15px;font-weight:600;line-height:1.15;display:flex;justify-content:flex-start;align-items:center;overflow:hidden;cursor:pointer;box-shadow:inset -5px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.18)}
-.sp .tt{display:block;min-height:0;flex:0 1 auto;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;text-align:start}
+.sp{flex:none;position:relative;border-radius:3px 3px 1px 1px;padding:24px 3px 26px;color:#fff;font-size:15px;font-weight:600;line-height:1.15;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;cursor:pointer;box-shadow:inset -5px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.18)}
+.sp .tt{writing-mode:vertical-rl;display:block;flex:none;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;text-align:start}
 .sp::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;background:rgba(255,255,255,.35)}
 .sp i{position:absolute;left:0;right:0;bottom:5px;writing-mode:horizontal-tb;font-style:normal;font-weight:400;font-size:11px;line-height:1.2;text-align:center;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .sp.dr{transform:rotate(-7deg);transform-origin:bottom left;margin-left:10px;opacity:.85}
@@ -347,7 +347,7 @@ function entries(){
  return out;
 }
 
-const vlen=t=>[...String(t)].reduce((n,c)=>n+(/[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(c)?2.15:c===' '?0.6:1.05),0);
+const vlen=t=>[...String(t)].reduce((n,c)=>n+(/[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(c)?2.55:c===' '?0.7:1.15),0);
 function spine(b){
  const h=hash(b.title+b.uid), c=shade(b.uid,b.title);
  const L=vlen(b.title)*8.2, room=Math.min(270,Math.max(150,L+60+(h%4)*6))-50;
